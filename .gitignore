@@ -1,0 +1,53 @@
+# Bytecode / Caches Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Ambientes virtuais
+.venv/
+venv/
+ENV/
+env/
+.Python
+
+# Empacotamento e distribuicao
+build/
+dist/
+develop-eggs/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+.installed.cfg
+pip-wheel-metadata/
+
+# Testes, cobertura e linters
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Banco de dados local e variaveis de ambiente
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# IDEs e Sistema Operacional
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
