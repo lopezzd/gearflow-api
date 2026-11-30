@@ -1,0 +1,37 @@
+flowchart TB
+    subgraph API["Camada API (src/gearflow/api)"]
+        Routers["Routers FastAPI\n(customers, equipments, rentals, invoices, system)"]
+        Middleware["ObservabilityMiddleware\n(Request-ID, Logs JSON, Metricas)"]
+        Handlers["Error Handlers\n(DomainError -> HTTP 404/409/422/502/503)"]
+        DI["Composition Root\n(dependencies.py)"]
+    end
+
+    subgraph App["Camada Application (src/gearflow/application)"]
+        CustSvc["CustomerService"]
+        EqSvc["EquipmentService"]
+        RentSvc["RentalService & InvoiceService"]
+        AvailSvc["AvailabilityService"]
+    end
+
+    subgraph Domain["Camada Domain (src/gearflow/domain)"]
+        Entities["Entidades & Agregados\n(Customer, Equipment, Rental, Invoice)"]
+        Factories["Factories\n(CustomerPolicyFactory, PricingStrategyFactory, RentalFactory)"]
+        Pricing["Motor GoF Pricing\n(Strategy + Decorator)"]
+        Ports["Portas Abstratas\n(Repositories, PaymentGatewayPort)"]
+    end
+
+    subgraph Infra["Camada Infrastructure (src/gearflow/infrastructure)"]
+        Repos["SQLAlchemy*Repository"]
+        Gateway["ResilientPaymentGateway\n(Retry + CircuitBreaker)"]
+        Metrics["MetricsRegistry & Database"]
+    end
+
+    Routers --> DI
+    Middleware --> Metrics
+    Routers --> Handlers
+    DI --> CustSvc & EqSvc & RentSvc
+    RentSvc --> AvailSvc
+    CustSvc & EqSvc & RentSvc & AvailSvc --> Ports
+    RentSvc --> Factories & Pricing & Entities
+    Repos -.->|implementa| Ports
+    Gateway -.->|implementa| Ports

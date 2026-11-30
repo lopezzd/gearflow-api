@@ -1,0 +1,33 @@
+sequenceDiagram
+    actor Cliente
+    participant Router as RentalsRouter
+    participant Service as RentalService
+    participant Avail as AvailabilityService
+    participant Rental as RentalAggregate
+    participant Gateway as ResilientPaymentGateway
+    participant CB as CircuitBreaker
+    participant Repo as Repositories (SQLite)
+
+    Cliente->>Router: POST /api/v1/rentals/{id}/confirm
+    Router->>Service: confirm_rental(rental_id, payment_method, pay_immediately)
+    Service->>Repo: get_by_id(rental_id) & get_by_id(customer_id)
+    Service->>Rental: ensure_draft()
+    Service->>Avail: ensure_equipments_available(equipment_ids, start_date, end_date)
+    Avail->>Repo: find_overlapping_equipment_ids(...)
+    alt Conflito de agenda encontrado
+        Avail-->>Router: ConflictError (409 EQUIPMENT_OVERBOOKING)
+    else Agenda livre
+        Service->>Gateway: authorize(...) ou charge(...)
+        Gateway->>CB: before_call()
+        alt Circuito OPEN
+            CB-->>Router: CircuitBreakerOpenError (503)
+        else Circuito CLOSED ou HALF_OPEN
+            Gateway->>Gateway: Retry exponencial no PaymentTransport
+            Gateway->>CB: record_success()
+            Gateway-->>Service: PaymentResult(approved=True, transaction_id)
+            Service->>Rental: confirm()
+            Service->>Repo: save(rental), save(invoice), mark equipments RESERVED
+            Service-->>Router: (Rental, Invoice)
+            Router-->>Cliente: 200 OK {rental, invoice}
+        end
+    end

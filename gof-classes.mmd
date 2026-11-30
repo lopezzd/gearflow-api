@@ -1,0 +1,59 @@
+classDiagram
+    class PricingStrategyFactory {
+        +create(profile: CustomerProfile) PricingStrategy
+    }
+
+    class PricingStrategy {
+        <<abstract>>
+        +calculate(ctx: PricingContext) PricingBreakdown
+        #_resolve_discount_rate(days: int) Decimal
+    }
+
+    class IndividualPricingStrategy {
+        #_resolve_discount_rate(days: int) Decimal
+    }
+    class CorporatePricingStrategy {
+        #_resolve_discount_rate(days: int) Decimal
+    }
+    class PartnerStudioPricingStrategy {
+        #_resolve_discount_rate(days: int) Decimal
+    }
+
+    class PriceCalculator {
+        <<abstract>>
+        +calculate(ctx: PricingContext) PricingBreakdown
+    }
+
+    class StrategyPriceCalculator {
+        -_strategy: PricingStrategy
+        +calculate(ctx: PricingContext) PricingBreakdown
+    }
+
+    class PricingDecorator {
+        <<abstract>>
+        #_wrapped: PriceCalculator
+        #_append_addon(...) PricingBreakdown
+    }
+
+    class DamageInsuranceDecorator {
+        +calculate(ctx: PricingContext) PricingBreakdown
+    }
+    class ExpressDeliveryDecorator {
+        +calculate(ctx: PricingContext) PricingBreakdown
+    }
+    class OperatorTechnicianDecorator {
+        +calculate(ctx: PricingContext) PricingBreakdown
+    }
+
+    PricingStrategyFactory ..> PricingStrategy : cria
+    PricingStrategy <|-- IndividualPricingStrategy
+    PricingStrategy <|-- CorporatePricingStrategy
+    PricingStrategy <|-- PartnerStudioPricingStrategy
+
+    PriceCalculator <|.. StrategyPriceCalculator
+    PriceCalculator <|.. PricingDecorator
+    StrategyPriceCalculator o--> PricingStrategy : delega
+    PricingDecorator o--> PriceCalculator : envolve
+    PricingDecorator <|-- DamageInsuranceDecorator
+    PricingDecorator <|-- ExpressDeliveryDecorator
+    PricingDecorator <|-- OperatorTechnicianDecorator
