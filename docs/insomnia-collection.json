@@ -1,0 +1,434 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-11-29T19:40:00.000Z",
+  "__export_source": "gearflow.api:insomnia.v4",
+  "resources": [
+    {
+      "_id": "wrk_gearflow",
+      "parentId": null,
+      "name": "GearFlow API",
+      "description": "Colecao completa da GearFlow API - Reservas, Locacao Audiovisual e Faturamento Dinamico",
+      "scope": "collection",
+      "_type": "workspace"
+    },
+    {
+      "_id": "env_gearflow_base",
+      "parentId": "wrk_gearflow",
+      "name": "Local Environment",
+      "data": {
+        "base_url": "http://localhost:8000",
+        "customer_id": "SUBSTITUIR_PELO_ID_DO_CLIENTE",
+        "equipment_id": "SUBSTITUIR_PELO_ID_DO_EQUIPAMENTO",
+        "rental_id": "SUBSTITUIR_PELO_ID_DA_LOCACAO",
+        "invoice_id": "SUBSTITUIR_PELO_ID_DA_FATURA"
+      },
+      "isPrivate": false,
+      "_type": "environment"
+    },
+    {
+      "_id": "fld_health_metrics",
+      "parentId": "wrk_gearflow",
+      "name": "Health & Metrics",
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_health",
+      "parentId": "fld_health_metrics",
+      "name": "Health Check",
+      "url": "{{ _.base_url }}/health",
+      "method": "GET",
+      "headers": [],
+      "_type": "request"
+    },
+    {
+      "_id": "req_metrics",
+      "parentId": "fld_health_metrics",
+      "name": "Operational Metrics",
+      "url": "{{ _.base_url }}/metrics",
+      "method": "GET",
+      "headers": [],
+      "_type": "request"
+    },
+    {
+      "_id": "fld_customers",
+      "parentId": "wrk_gearflow",
+      "name": "Customers CRUD",
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_customer_create",
+      "parentId": "fld_customers",
+      "name": "Create Customer",
+      "url": "{{ _.base_url }}/api/v1/customers",
+      "method": "POST",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Produtora Horizonte Filmes\",\n  \"email\": \"producao@horizontefilmes.com.br\",\n  \"document\": \"45678912000134\",\n  \"profile\": \"PARTNER_STUDIO\",\n  \"credit_limit\": \"60000.00\"\n}"
+      },
+      "_type": "request"
+    },
+    {
+      "_id": "req_customer_list",
+      "parentId": "fld_customers",
+      "name": "List Customers",
+      "url": "{{ _.base_url }}/api/v1/customers",
+      "method": "GET",
+      "parameters": [
+        {
+          "name": "profile",
+          "value": "PARTNER_STUDIO",
+          "disabled": true
+        },
+        {
+          "name": "active",
+          "value": "true",
+          "disabled": false
+        },
+        {
+          "name": "limit",
+          "value": "20"
+        },
+        {
+          "name": "offset",
+          "value": "0"
+        }
+      ],
+      "_type": "request"
+    },
+    {
+      "_id": "req_customer_get",
+      "parentId": "fld_customers",
+      "name": "Get Customer by ID",
+      "url": "{{ _.base_url }}/api/v1/customers/{{ _.customer_id }}",
+      "method": "GET",
+      "_type": "request"
+    },
+    {
+      "_id": "req_customer_update",
+      "parentId": "fld_customers",
+      "name": "Update Customer",
+      "url": "{{ _.base_url }}/api/v1/customers/{{ _.customer_id }}",
+      "method": "PUT",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Produtora Horizonte Filmes LTDA\",\n  \"credit_limit\": \"75000.00\"\n}"
+      },
+      "_type": "request"
+    },
+    {
+      "_id": "req_customer_delete",
+      "parentId": "fld_customers",
+      "name": "Deactivate Customer (Soft Delete)",
+      "url": "{{ _.base_url }}/api/v1/customers/{{ _.customer_id }}",
+      "method": "DELETE",
+      "_type": "request"
+    },
+    {
+      "_id": "fld_equipments",
+      "parentId": "wrk_gearflow",
+      "name": "Equipments CRUD",
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_equipment_create",
+      "parentId": "fld_equipments",
+      "name": "Create Equipment",
+      "url": "{{ _.base_url }}/api/v1/equipments",
+      "method": "POST",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Sony FX6 Full-Frame Cinema Line\",\n  \"category\": \"CAMERA\",\n  \"serial_number\": \"SN-FX6-2026-01\",\n  \"daily_rate\": \"1200.00\",\n  \"replacement_value\": \"48000.00\"\n}"
+      },
+      "_type": "request"
+    },
+    {
+      "_id": "req_equipment_list",
+      "parentId": "fld_equipments",
+      "name": "List Equipments",
+      "url": "{{ _.base_url }}/api/v1/equipments",
+      "method": "GET",
+      "parameters": [
+        {
+          "name": "category",
+          "value": "CAMERA",
+          "disabled": true
+        },
+        {
+          "name": "status",
+          "value": "AVAILABLE",
+          "disabled": false
+        },
+        {
+          "name": "limit",
+          "value": "20"
+        },
+        {
+          "name": "offset",
+          "value": "0"
+        }
+      ],
+      "_type": "request"
+    },
+    {
+      "_id": "req_equipment_get",
+      "parentId": "fld_equipments",
+      "name": "Get Equipment by ID",
+      "url": "{{ _.base_url }}/api/v1/equipments/{{ _.equipment_id }}",
+      "method": "GET",
+      "_type": "request"
+    },
+    {
+      "_id": "req_equipment_update",
+      "parentId": "fld_equipments",
+      "name": "Update Equipment (Rate / Maintenance)",
+      "url": "{{ _.base_url }}/api/v1/equipments/{{ _.equipment_id }}",
+      "method": "PUT",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"daily_rate\": \"1350.00\",\n  \"status\": \"AVAILABLE\"\n}"
+      },
+      "_type": "request"
+    },
+    {
+      "_id": "req_equipment_delete",
+      "parentId": "fld_equipments",
+      "name": "Retire Equipment",
+      "url": "{{ _.base_url }}/api/v1/equipments/{{ _.equipment_id }}",
+      "method": "DELETE",
+      "_type": "request"
+    },
+    {
+      "_id": "fld_rentals",
+      "parentId": "wrk_gearflow",
+      "name": "Rentals CRUD & Lifecycle",
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_rental_create",
+      "parentId": "fld_rentals",
+      "name": "Create Rental Draft",
+      "url": "{{ _.base_url }}/api/v1/rentals",
+      "method": "POST",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"customer_id\": \"{{ _.customer_id }}\",\n  \"equipment_ids\": [\n    \"{{ _.equipment_id }}\"\n  ],\n  \"start_date\": \"2026-12-10\",\n  \"end_date\": \"2026-12-12\",\n  \"addons\": [\n    \"DAMAGE_INSURANCE\",\n    \"EXPRESS_DELIVERY\"\n  ],\n  \"notes\": \"Diaria de gravacao externa em estudio\"\n}"
+      },
+      "_type": "request"
+    },
+    {
+      "_id": "req_rental_list",
+      "parentId": "fld_rentals",
+      "name": "List Rentals",
+      "url": "{{ _.base_url }}/api/v1/rentals",
+      "method": "GET",
+      "parameters": [
+        {
+          "name": "status",
+          "value": "CONFIRMED",
+          "disabled": true
+        },
+        {
+          "name": "customer_id",
+          "value": "{{ _.customer_id }}",
+          "disabled": true
+        },
+        {
+          "name": "limit",
+          "value": "20"
+        },
+        {
+          "name": "offset",
+          "value": "0"
+        }
+      ],
+      "_type": "request"
+    },
+    {
+      "_id": "req_rental_get",
+      "parentId": "fld_rentals",
+      "name": "Get Rental by ID",
+      "url": "{{ _.base_url }}/api/v1/rentals/{{ _.rental_id }}",
+      "method": "GET",
+      "_type": "request"
+    },
+    {
+      "_id": "req_rental_update",
+      "parentId": "fld_rentals",
+      "name": "Update Rental Draft",
+      "url": "{{ _.base_url }}/api/v1/rentals/{{ _.rental_id }}",
+      "method": "PUT",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"addons\": [\n    \"DAMAGE_INSURANCE\",\n    \"EXPRESS_DELIVERY\",\n    \"OPERATOR_TECHNICIAN\"\n  ],\n  \"notes\": \"Incluido tecnico operador para set principal\"\n}"
+      },
+      "_type": "request"
+    },
+    {
+      "_id": "req_rental_delete",
+      "parentId": "fld_rentals",
+      "name": "Delete Rental Draft",
+      "url": "{{ _.base_url }}/api/v1/rentals/{{ _.rental_id }}",
+      "method": "DELETE",
+      "_type": "request"
+    },
+    {
+      "_id": "req_rental_confirm",
+      "parentId": "fld_rentals",
+      "name": "Confirm Rental",
+      "url": "{{ _.base_url }}/api/v1/rentals/{{ _.rental_id }}/confirm",
+      "method": "POST",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"payment_method\": \"PIX\",\n  \"pay_immediately\": false\n}"
+      },
+      "_type": "request"
+    },
+    {
+      "_id": "req_rental_pickup",
+      "parentId": "fld_rentals",
+      "name": "Pickup Rental",
+      "url": "{{ _.base_url }}/api/v1/rentals/{{ _.rental_id }}/pickup",
+      "method": "POST",
+      "_type": "request"
+    },
+    {
+      "_id": "req_rental_return",
+      "parentId": "fld_rentals",
+      "name": "Return Rental",
+      "url": "{{ _.base_url }}/api/v1/rentals/{{ _.rental_id }}/return",
+      "method": "POST",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"actual_return_date\": \"2026-12-13\"\n}"
+      },
+      "_type": "request"
+    },
+    {
+      "_id": "req_rental_cancel",
+      "parentId": "fld_rentals",
+      "name": "Cancel Rental",
+      "url": "{{ _.base_url }}/api/v1/rentals/{{ _.rental_id }}/cancel",
+      "method": "POST",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"cancellation_date\": \"2026-12-09\"\n}"
+      },
+      "_type": "request"
+    },
+    {
+      "_id": "fld_invoices",
+      "parentId": "wrk_gearflow",
+      "name": "Invoices",
+      "_type": "request_group"
+    },
+    {
+      "_id": "req_invoice_list",
+      "parentId": "fld_invoices",
+      "name": "List Invoices",
+      "url": "{{ _.base_url }}/api/v1/invoices",
+      "method": "GET",
+      "parameters": [
+        {
+          "name": "status",
+          "value": "PENDING",
+          "disabled": true
+        },
+        {
+          "name": "customer_id",
+          "value": "{{ _.customer_id }}",
+          "disabled": true
+        },
+        {
+          "name": "limit",
+          "value": "20"
+        },
+        {
+          "name": "offset",
+          "value": "0"
+        }
+      ],
+      "_type": "request"
+    },
+    {
+      "_id": "req_invoice_get",
+      "parentId": "fld_invoices",
+      "name": "Get Invoice by ID",
+      "url": "{{ _.base_url }}/api/v1/invoices/{{ _.invoice_id }}",
+      "method": "GET",
+      "_type": "request"
+    },
+    {
+      "_id": "req_invoice_pay",
+      "parentId": "fld_invoices",
+      "name": "Pay Invoice",
+      "url": "{{ _.base_url }}/api/v1/invoices/{{ _.invoice_id }}/pay",
+      "method": "POST",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"payment_method\": \"CREDIT_CARD\"\n}"
+      },
+      "_type": "request"
+    }
+  ]
+}

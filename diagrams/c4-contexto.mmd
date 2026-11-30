@@ -1,0 +1,4 @@
+flowchart LR
+    Produtora["Produtora / Cliente Final"] -->|Consulta catalogo, reserva e paga faturas via REST/JSON| GearFlow["GearFlow API\n(Sistema de Locacao Audiovisual)"]
+    Operador["Operador de Estoque / Atendimento"] -->|Gerencia equipamentos, retiradas e devolucoes| GearFlow
+    GearFlow -->|Autoriza, cobra e estorna transacoes| Gateway["Gateway de Pagamentos Externo"]

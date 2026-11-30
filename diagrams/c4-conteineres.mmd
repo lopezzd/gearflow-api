@@ -1,0 +1,9 @@
+flowchart TB
+    Client["Cliente HTTP\n(Insomnia / Frontend / Integrador)"] -->|HTTPS / JSON| API["GearFlow API Container\n(Python 3.12 + FastAPI + Uvicorn)"]
+
+    subgraph GearFlowSystem["GearFlow Platform"]
+        API -->|SQLAlchemy 2.0 ORM| DB[("SQLite Database\ngearflow.db")]
+        API -->|Logs JSON e Metricas| Obs["Observabilidade em Memoria\n(/health, /metrics, X-Request-ID)"]
+    end
+
+    API -->|Retry + Circuit Breaker| PaymentExt["Gateway de Pagamentos\n(PaymentTransport / Provedor)"]
